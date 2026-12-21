@@ -8,4 +8,4 @@ COPY wsgi_app.py server.py billing.py research_ai.py index.html workspace_storag
 USER 10001
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import os,urllib.request,urllib.parse; h=urllib.parse.urlsplit(os.environ.get('PUBLIC_ORIGIN','http://localhost:8000')).netloc; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8000/health',headers={'Host':h}),timeout=3).read()"
-CMD ["gunicorn","--bind","0.0.0.0:8000","--workers","1","--worker-class","gthread","--threads","8","--timeout","90","--worker-tmp-dir","/dev/shm","--limit-request-line","4094","--limit-request-fields","50","--limit-request-field_size","8190","wsgi_app:application"]
+CMD ["gunicorn","--no-control-socket","--bind","0.0.0.0:8000","--workers","1","--worker-class","gthread","--threads","8","--timeout","90","--worker-tmp-dir","/dev/shm","--limit-request-line","4094","--limit-request-fields","50","--limit-request-field_size","8190","wsgi_app:application"]
