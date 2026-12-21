@@ -1,0 +1,7 @@
+# V21 — student workspace isolation (private staging)
+
+Changes: hosted workspaces are locked until an account session is established; the workspace storage module uses account-scoped sessionStorage, while localhost/file mode retains legacy localStorage. Signing out or switching identities clears the previous tab drafts and reloads the page. The back-forward cache guard hides the page while navigating away and reloads a restored page. The theme preference alone is shared. Local mode intentionally does not connect cloud accounts.
+
+Six Node storage unit tests passed in an isolated environment using copies whose Git blob hashes match the committed files. Run node --test tests/test_workspace_storage.js to reproduce. The 23 Python tests and SQL checks are not yet executed.
+
+Before any invitation to testers, verify the actual hosted browser flow with fictional accounts: signup and confirmation, sign-in, password reset, cloud save/restore, reload, tab close/reopen, account switch, logout, back/forward, expired session, network failures, account deletion, and exported files. Test multiple tabs and browser session restoration. Browser storage is not a security boundary against someone with access to the same browser profile. Use separate profiles on shared devices. Save or export before signing out; online tab drafts are intentionally cleared. No real student or patient records, public launch, or live payments are authorized. Main remains unchanged.

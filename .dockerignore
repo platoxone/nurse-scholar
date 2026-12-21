@@ -1,0 +1,12 @@
+.env
+.env.*
+.git
+__pycache__
+
+*.zip
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
+**/__pycache__/

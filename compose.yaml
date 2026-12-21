@@ -1,0 +1,41 @@
+services:
+  app:
+    build: .
+    environment:
+      PUBLIC_ORIGIN: https://${STAGING_DOMAIN:?Set a staging hostname}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+      NS_ENABLE_STAGING_AI: "0"
+      OPENAI_API_KEY: ""
+      OPENAI_MODEL: ""
+      PAYSTACK_SECRET_KEY: ""
+      PAYSTACK_WEBHOOK_SECRET: ""
+    init: true
+    pids_limit: 128
+    mem_limit: 512m
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  proxy:
+    image: caddy:2-alpine
+    depends_on:
+      app:
+        condition: service_healthy
+    security_opt: [no-new-privileges:true]
+    environment:
+      STAGING_DOMAIN: ${STAGING_DOMAIN:?Set a staging hostname}
+      STAGING_USER: ${STAGING_USER:?Set staging username}
+      STAGING_PASSWORD_HASH: ${STAGING_PASSWORD_HASH:?Set a Caddy password hash}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+volumes:
+  caddy_data:
+  caddy_config:
